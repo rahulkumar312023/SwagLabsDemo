@@ -24,4 +24,12 @@ public class BasePage {
         Actions actions = new Actions(getBrowser());
         actions.clickAndHold(getElement(locator)).build().perform();
     }
+
+    public void loadAWebpage(String url){
+        getBrowser().get(url);
+    }
+
+    public String getElementText(By locator){
+        return getElement(locator).getText();
+    }
 }

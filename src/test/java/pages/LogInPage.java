@@ -12,7 +12,15 @@ public class LogInPage extends BasePage{
 
     public By passwordInputBox = By.xpath("//input[@id='password']");
 
-    public By errorMsg = By.xpath("//h3[normalize-space()='Epic sadface: Username is required']");
+    public By errorMsg = By.xpath("//h3[contains(text(),'Epic sadface: Username and password do not match a')]");
 
     public By loginButton = By.xpath("//input[@id='login-button']");
+
+    public void doLogin(String email, String password){
+        loadAWebpage(loginPageURL);
+        writeOnElement(usernameBox, email);
+        writeOnElement(passwordInputBox, password);
+        clickOnElement(loginButton);
+
+    }
 }
